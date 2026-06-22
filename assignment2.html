@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    .products,.cart{
+        margin: 20px;
+        padding: 15px;
+        border: 0.2px solid black;
+        width: 300px;
+       
+    }
+
+    .product{
+        margin: 10px 0;
+        align-items: center;
+        display: flex;
+        font-size: large;
+    }
+    button {
+        cursor: pointer;
+        padding:5px 10px;
+    }
+
+    .product span{
+        display: inline-block;
+        width: 150px;
+    }
+</style>
+
+<body>
+    <h1>My Product Display</h1>
+    <div class="products">
+
+        <h2 style="color: blue;">Products</h2>
+
+        <div class="product">
+            <span>PHONE-#1000000</span>
+            <button onclick="addToCart('Phone',1000000)">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <span>SHOES-#900000</span>
+            <button onclick="addToCart('SHOES',900000)">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <span>BAGS-#50000</span>
+            <button onclick="addToCart('BAGS',50000)">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <span>HANDFAN-#20000</span>
+            <button onclick="addToCart('HANDFAN',20000)">Add to Cart</button>
+        </div>
+    </div>
+
+    <div class="cart">
+        <h2 style="color: blue;">My Cart</h2>
+        <div id="cartItems">Cart is Empty</div>
+
+        <h3>Total:<span id="total">#0</span></h3>
+    </div>
+
+    <script>
+        let cart = [];
+        function addToCart(name, price) {
+            let product = {
+                name: name,
+                price: price
+
+            };
+            cart.push(product);
+            displayCart();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            displayCart();
+        }
+
+
+        function displayCart() {
+            let cartItems = document.getElementById("cartItems");
+            cartItems.innerHTML = "";
+            let total = 0;
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = "Cart is Empty";
+            }
+
+            cart.forEach((item, index) => {
+                total += item.price;
+
+                cartItems.innerHTML += `
+            <div>
+                ${item.name} - #${item.price}
+                <button onclick="removeFromCart(${index})">Remove</button>
+            </div>`;
+
+            });
+
+            document.getElementById("total").innerHTML = total;
+        }
+
+    </script>
+</body>
+
+</html
